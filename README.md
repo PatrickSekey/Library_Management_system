@@ -39,3 +39,110 @@ A comprehensive Library Management System implemented in Java, demonstrating Obj
 - **Dependency Inversion**: Services depend on abstractions (repositories) not concrete implementations
 
 ## Class Diagram
+
+# Library Management System
+
+## Class Diagram
+
+```mermaid
+classDiagram
+
+%% =======================
+%% Core Entities
+%% =======================
+
+class Book {
+    -id
+    -title
+    -author
+    -isbn
+    -publicationYear
+    -status
+    -branchId
+}
+
+class Patron {
+    -id
+    -name
+    -email
+    -phone
+    -borrowingHistory
+    -preferredGenres
+    -preferredAuthors
+}
+
+class Branch {
+    -id
+    -name
+    -address
+    -phone
+    -bookIds
+    -patronIds
+}
+
+class BookRepository
+class PatronRepository
+class LoanRepository
+
+class LibraryService
+class SearchService
+class ReservationService
+class RecommendationService
+
+class LibraryFactory {
+    +createBook()
+    +createPatron()
+    +createBranch()
+}
+
+class Observer {
+    <<interface>>
+    +update()
+}
+
+class PatronNotifier {
+    +notifyPatron()
+}
+
+class RecommendationStrategy {
+    <<interface>>
+    +recommendBooks()
+}
+
+class GenreBased {
+    +recommendBooks()
+}
+
+class AuthorBased {
+    +recommendBooks()
+}
+
+class Hybrid {
+    +recommendBooks()
+}
+
+Book --> BookRepository
+Patron --> PatronRepository
+Branch --> BookRepository
+Branch --> PatronRepository
+
+BookRepository --> LibraryService
+PatronRepository --> LibraryService
+LoanRepository --> LibraryService
+
+LibraryService --> SearchService
+LibraryService --> ReservationService
+LibraryService --> RecommendationService
+
+LibraryFactory --> Book
+LibraryFactory --> Patron
+LibraryFactory --> Branch
+
+PatronNotifier ..|> Observer
+
+GenreBased ..|> RecommendationStrategy
+AuthorBased ..|> RecommendationStrategy
+Hybrid ..|> RecommendationStrategy
+
+RecommendationService --> RecommendationStrategy
+```
